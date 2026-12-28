@@ -95,13 +95,17 @@ Event Horizon AI is an intelligent search and research engine built to **never s
 
 Event Horizon AI includes a zero-dependency Node.js backend (`server.js`) with live SSE streaming, so deploy it to a Node.js host rather than static-only hosting.
 
-### Option 1: One-Click Deploy on Render (Free Tier)
+### Option 1: Vercel (Serverless + Static)
+1. Import this repository in [Vercel](https://vercel.com) (automatically uses `vercel.json`, `public/`, and `api/` functions).
+2. Optionally set `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, or `HUGGINGFACE_API_KEY` in Project Environment Variables.
+
+### Option 2: One-Click Deploy on Render (Free Tier)
 1. Fork or push this repo to GitHub.
 2. In [Render](https://render.com), choose **New → Blueprint** and select this repository.
 3. Render reads [`render.yaml`](./render.yaml) automatically and deploys with `node server.js`.
 4. Optionally add `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, or `HUGGINGFACE_API_KEY` in the Environment tab (works with zero keys too).
 
-### Option 2: Vercel / Railway / Any Node.js Host
+### Option 3: Railway / Self-Hosted Node.js
 - **Railway**: Connect the repo and run `npm start`.
 - **Self-hosted**: Set `PORT` and `HOST=0.0.0.0`, then run `node server.js`.
 
