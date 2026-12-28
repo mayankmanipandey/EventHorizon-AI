@@ -1,0 +1,28 @@
+{
+  "name": "eventhorizon-ai",
+  "version": "1.0.0",
+  "description": "Cosmic AI Search Engine with multi-model auto-switching failover (Black Hole & Sun themes with 3D glass and hardwood textures)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test_suite.js"
+  },
+  "keywords": [
+    "ai-search",
+    "perplexity-alternative",
+    "multi-model",
+    "failover",
+    "groq",
+    "openrouter",
+    "gemini",
+    "black-hole-theme",
+    "sun-theme",
+    "3d",
+    "glassmorphism",
+    "wood-trim"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

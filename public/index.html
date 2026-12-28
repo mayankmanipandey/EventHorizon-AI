@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Horizon AI | Cosmic Multi-Model Search Engine</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/theme-blackhole.css">
+  <link rel="stylesheet" href="/css/theme-sun.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23000' stroke='%2300dfd8' stroke-width='8'/><circle cx='50' cy='50' r='20' fill='%237928ca'/></svg>">
+</head>
+<body data-theme="blackhole">
+
+  <!-- Interactive Cosmic Physics Simulation Background -->
+  <canvas id="cosmic-canvas"></canvas>
+  <div class="cosmic-overlay"></div>
+
+  <!-- App Main Wrapper -->
+  <div class="app-wrapper">
+    
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="brand" onclick="window.location.reload()">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        </div>
+        <div class="brand-title">
+          EVENT HORIZON
+          <span class="brand-badge">Auto-Cascade</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Dual Cosmic Theme Switcher: Black Hole vs Sun -->
+        <button id="theme-toggle-btn" class="theme-switch-btn" title="Toggle Black Hole & Sun Cosmic Themes">
+          <span>🕳️ Singularity (Black Hole)</span>
+        </button>
+
+        <!-- Web Audio Procedural Sound Toggle -->
+        <button id="audio-toggle-btn" class="cosmic-btn" title="Toggle Cosmic Audio FX">
+          🔊 Cosmic Audio
+        </button>
+
+        <!-- History Drawer Button -->
+        <button id="history-btn" class="cosmic-btn" title="Search History & Bookmarks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          History
+        </button>
+
+        <!-- Settings Modal Button -->
+        <button id="settings-btn" class="cosmic-btn" title="API Keys & Cascade Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          API Keys
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero-section">
+        <h1 class="hero-title">Cosmic Intelligence Unbounded</h1>
+        <p class="hero-subtitle">
+          Autonomous search engine that automatically cascades across all free AI models without stopping. Live web grounding, deep synthesis, zero rate-limit halts.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-bar-wrapper">
+          <div class="search-bar-container">
+            <span class="search-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input 
+              type="text" 
+              id="search-input" 
+              class="search-input" 
+              placeholder="Ask anything in the cosmos or search the live web..." 
+              autocomplete="off"
+              autofocus
+            >
+            <div class="search-tools">
+              <!-- Clear Query Button -->
+              <button id="clear-btn" class="search-tool-btn" title="Clear text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+
+              <!-- Voice Recognition Microphone -->
+              <button id="mic-btn" class="search-tool-btn" title="Search with Voice">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </button>
+
+              <!-- Submit Button -->
+              <button id="search-btn" class="search-submit-btn">
+                <span>Search</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Modes Selector -->
+        <div class="search-modes-bar">
+          <button class="mode-pill active" data-mode="general">
+            <span>⚡ Quick Answer</span>
+          </button>
+          <button class="mode-pill" data-mode="deep">
+            <span>🔬 Deep Horizon Research</span>
+          </button>
+          <button class="mode-pill" data-mode="academic">
+            <span>📚 Academic & Papers (arXiv)</span>
+          </button>
+          <button class="mode-pill" data-mode="code">
+            <span>💻 Code & Engineering</span>
+          </button>
+          <button class="mode-pill" data-mode="news">
+            <span>📰 Real-Time News</span>
+          </button>
+        </div>
+
+        <!-- Cosmic Prompt Starters -->
+        <div class="suggested-chips">
+          <button class="prompt-chip">How does a Kerr Black Hole accretion disk form?</button>
+          <button class="prompt-chip">Latest James Webb Space Telescope discoveries</button>
+          <button class="prompt-chip">Build an autonomous multi-agent failover engine in Node.js</button>
+          <button class="prompt-chip">Explain Hawking Radiation and black hole information paradox</button>
+        </div>
+      </section>
+
+      <!-- Cascade Live Monitor Card (Auto-switching Visualizer) -->
+      <section class="cascade-monitor-card" id="cascade-monitor-card" style="display: none;">
+        <div class="cascade-header">
+          <div class="cascade-title-group">
+            <div class="cascade-pulse-dot"></div>
+            <span class="cascade-title">Auto-Switching Failover Cascade</span>
+          </div>
+          <span class="cascade-status-label" id="cascade-status-label">Engine Ready</span>
+        </div>
+        <div class="cascade-pipeline" id="cascade-pipeline">
+          <!-- Dynamically populated cascade nodes -->
+        </div>
+      </section>
+
+      <!-- Search Results & Synthesis Section -->
+      <section class="results-container" id="results-container" style="display: none;">
+        
+        <!-- Grounding Sources Carousel / Grid -->
+        <div class="sources-section">
+          <div class="sources-header">
+            <span class="section-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              Grounded Web Sources
+            </span>
+            <span class="brand-badge" id="sources-count-badge">0 Sources</span>
+          </div>
+          <div class="sources-grid" id="sources-grid">
+            <!-- Source cards rendered here -->
+          </div>
+        </div>
+
+        <!-- AI Synthesis Card -->
+        <div class="synthesis-card">
+          <div class="synthesis-header">
+            <div class="synthesis-meta-tags">
+              <span class="model-active-badge" id="model-active-badge">Auto-Switching Engine</span>
+              <span class="latency-badge" id="latency-badge">0ms</span>
+            </div>
+            <!-- Audio Read Aloud & Playback Widget -->
+            <div class="audio-player-pill">
+              <button class="audio-btn" id="tts-play-btn" title="Read Aloud">🔊 Read Aloud</button>
+              <button class="audio-btn" id="tts-stop-btn" title="Stop Speech">⏹</button>
+              <select id="tts-speed-select" class="text-input" style="padding: 0.15rem 0.35rem; font-size: 0.75rem; border: none; background: transparent;">
+                <option value="0.8">0.8x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.2">1.2x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Markdown Content Body -->
+          <div class="prose-content" id="synthesis-content">
+            <!-- Streaming tokens rendered here -->
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="synthesis-actions">
+            <div class="action-group">
+              <button class="cosmic-btn" id="copy-answer-btn">📋 Copy Answer</button>
+              <button class="cosmic-btn" id="export-md-btn">📄 Export Markdown</button>
+              <button class="cosmic-btn" id="print-pdf-btn">🖨️ Print / PDF</button>
+              <button class="cosmic-btn" id="bookmark-btn">☆ Bookmark</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow-ups Card -->
+        <div class="followups-card" id="followups-card" style="display: none;">
+          <span class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Suggested Follow-up Inquiries
+          </span>
+          <div class="followups-list" id="followups-list">
+            <!-- Follow-up clickable chips -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Settings & API Key Vault Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 class="modal-title">⚙️ API Keys & Cascade Control</h2>
+        <button class="modal-close-btn" id="close-settings-btn">&times;</button>
+      </div>
+
+      <div style="background: rgba(0, 223, 216, 0.08); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.85rem; font-size: 0.825rem; color: var(--text-secondary);">
+        ✨ <strong>Zero-Fail Guarantee:</strong> EventHorizon AI works right out of the box! If no keys are provided, or if cloud APIs hit rate limits (429), it automatically engages live web search and the built-in Autonomous Extractive Synthesizer with zero downtime.
+      </div>
+
+      <!-- Groq Key -->
+      <div class="input-field-group">
+        <label class="input-label" for="key-groq">
+          <span>Groq Cloud API Key (Free, 500k tokens/min)</span>
+          <span id="groq-test-status" style="font-size: 0.75rem;"></span>
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="password" id="key-groq" class="text-input" style="flex: 1;" placeholder="gsk_...">
+          <button class="cosmic-btn" id="test-groq-btn">Test</button>
+        </div>
+      </div>
+
+      <!-- OpenRouter Key -->
+      <div class="input-field-group">
+        <label class="input-label" for="key-openrouter">
+          <span>OpenRouter API Key (Free: DeepSeek R1, Llama 3.3 70B)</span>
+          <span id="openrouter-test-status" style="font-size: 0.75rem;"></span>
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="password" id="key-openrouter" class="text-input" style="flex: 1;" placeholder="sk-or-v1-...">
+          <button class="cosmic-btn" id="test-openrouter-btn">Test</button>
+        </div>
+      </div>
+
+      <!-- Google Gemini Key -->
+      <div class="input-field-group">
+        <label class="input-label" for="key-gemini">
+          <span>Google Gemini API Key (Free Tier 2.0 Flash)</span>
+          <span id="gemini-test-status" style="font-size: 0.75rem;"></span>
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="password" id="key-gemini" class="text-input" style="flex: 1;" placeholder="AIzaSy...">
+          <button class="cosmic-btn" id="test-gemini-btn">Test</button>
+        </div>
+      </div>
+
+      <!-- Hugging Face Token -->
+      <div class="input-field-group">
+        <label class="input-label" for="key-hf">
+          <span>Hugging Face Access Token (Free Serverless)</span>
+          <span id="huggingface-test-status" style="font-size: 0.75rem;"></span>
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="password" id="key-hf" class="text-input" style="flex: 1;" placeholder="hf_...">
+          <button class="cosmic-btn" id="test-hf-btn">Test</button>
+        </div>
+      </div>
+
+      <!-- Ollama Local Endpoint -->
+      <div class="input-field-group">
+        <label class="input-label" for="key-ollama">
+          <span>Local Ollama Endpoint (Offline / Private)</span>
+          <span id="ollama-test-status" style="font-size: 0.75rem;"></span>
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="key-ollama" class="text-input" style="flex: 1;" value="http://127.0.0.1:11434/api/chat">
+          <button class="cosmic-btn" id="test-ollama-btn">Test</button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+        <button class="cosmic-btn primary" id="save-settings-btn" style="width: 100%;">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History & Bookmarks Drawer -->
+  <div class="modal-backdrop" id="history-drawer">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title">📚 Search Archives</h2>
+        <button class="modal-close-btn" id="close-history-btn">&times;</button>
+      </div>
+      <div id="history-list" style="max-height: 55vh; overflow-y: auto;">
+        <!-- Populated dynamically -->
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem;">
+        <button class="cosmic-btn" id="clear-history-btn" style="color: #ef4444;">Clear All</button>
+        <button class="cosmic-btn" onclick="window.app.historyMgr.exportAllJson()">Export JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main ES Module Application Script -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
